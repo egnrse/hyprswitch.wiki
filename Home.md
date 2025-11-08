@@ -1,6 +1,6 @@
 Welcome to the hyprswitch wiki!
 
-For some usage information and more parameters see below. You might also want to look at the [Theming](../01---Theming) and [Examples](../02---Examples) pages.
+For some usage information and more parameters see below. You might also want to look at the [Theming](./01---Theming) and [Examples](./02---Examples) pages.
 
 ## Usage
 
