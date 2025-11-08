@@ -1,6 +1,6 @@
 The following code blocks belong into your [hyprland config](https://wiki.hypr.land/Configuring/). Modify the $... variables to use the keys you prefer.
 
-### GUI
+## GUI
 
 **Simple**: Press `super` + `$key(tab)` to open the GUI, use mouse to click on window or press `1` / `2` / ... to switch to index.
 
@@ -54,13 +54,50 @@ bind = $mod $reverse, $key, exec, hyprswitch gui --mod-key $mod --key $key --clo
 #bind = alt $reverse, $key, exec, hyprswitch gui --mod-key $mod --key $key --close mod-key-release --reverse-key=key=$reverse
 ```
 
+## CSS
+### Example custom CSS for a 4K screen
+
+```css
+/* light blue borders for active, more transparent bg and more border-radius */
+:root {
+    --border-color-active: rgba(17, 170, 217, 0.9);
+    --bg-color: rgba(20, 20, 20, 0.8);
+    --border-radius: 15px;
+}
+
+/* more margin around image for 4K screen */
+.client-image {
+    margin: 15px;
+}
+
+/* increased index for 4K screen */
+.index {
+    margin: 10px;
+    font-size: 25px;
+}
+
+/* increased font size for 4K screen */
+.workspace {
+    font-size: 35px;
+}
+
+/* increased font size for 4K screen */
+.client {
+    font-size: 25px;
+}
+```
 
 
 -----------------------------------------------------------------------
 
 
 ## My personal config
+See [egnrse/configs](https://github.com/egnrse/configs) for the up to date version.
+<details open>
+<summary>Example Picture</summary>
 
+![personal config](https://github.com/egnrse/hyprswitch/blob/main/imgs/example_personal.png)
+</details>
 <details>
 <summary>style.css</summary>
 
