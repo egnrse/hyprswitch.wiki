@@ -1,4 +1,63 @@
-Still a WIP.
+The following code blocks belong into your [hyprland config](https://wiki.hypr.land/Configuring/). Modify the $... variables to use the keys you prefer.
+
+### GUI
+
+**Simple**: Press `super` + `$key(tab)` to open the GUI, use mouse to click on window or press `1` / `2` / ... to switch to index.
+
+```ini
+exec-once = hyprswitch init --show-title --size-factor 5.5 --workspaces-per-row 5 &
+
+$key = tab
+$mod = super
+bind = $mod , $key, exec, hyprswitch gui --mod-key $mod --key $key --max-switch-offset 9 --hide-active-window-border
+```
+
+**Simple Arrow keys**: Press `super` + `$key(tab)` to open the GUI, or press `1` / `2` / ... or arrow keys to change selected window, `return` to switch.
+
+```ini
+exec-once = hyprswitch init --show-title --size-factor 5.5 --workspaces-per-row 5 &
+
+$key = tab
+$mod = super
+bind = $mod, $key, exec, hyprswitch gui --mod-key $mod --key $key --max-switch-offset 9
+```
+
+**Keyboard (reverse = grave / \` )**: Press `alt` + `$key(tab)` to open the GUI _(and switch to next window)_, hold `alt`, press `$key(tab)` repeatedly to switch to the next window, press ``$reverse(`)`` to switch backwards, release alt to switch.
+
+```ini
+exec-once = hyprswitch init --show-title &
+$key = tab
+$mod = alt
+$reverse = grave
+
+bind = $mod, $key, exec, hyprswitch gui --mod-key $mod --key $key --close mod-key-release --reverse-key=key=$reverse && hyprswitch dispatch
+bind = $mod, $reverse, exec, hyprswitch gui --mod-key $mod --key $key --close mod-key-release --reverse-key=key=$reverse && hyprswitch dispatch -r
+
+# use the following, if switching to the next window with the opening keypress is unwanted
+#bind = alt, $key, exec, hyprswitch gui --mod-key alt_l --key $key --close mod-key-release --reverse-key=key=$reverse
+#bind = $mod, $reverse, exec, hyprswitch gui --mod-key $mod --key $key --close mod-key-release --reverse-key=key=$reverse
+```
+
+**Keyboard recent (reverse = grave / \` )**: Press `alt` + `$key(tab)` to open the GUI _(and switch to previously used window)_, hold `alt`, press `$key(tab)` repeatedly to switch to the less and less previously used window, press ``$reverse(`)`` to switch to more recent used windows, release alt to switch.
+
+```ini
+exec-once = hyprswitch init --show-title &
+$key = tab
+$mod = alt
+$reverse = grave
+
+bind = $mod, $key, exec, hyprswitch gui --mod-key $mod --key $key --close mod-key-release --reverse-key=key=$reverse --sort-recent && hyprswitch dispatch
+bind = $mod $reverse, $key, exec, hyprswitch gui --mod-key $mod --key $key --close mod-key-release --reverse-key=key=$reverse --sort-recent && hyprswitch dispatch -r
+
+# use the following, if switching to the next window with the opening keypress is unwanted
+#bind = $mod, $key, exec, hyprswitch gui --mod-key $mod --key $key --close mod-key-release --reverse-key=key=$reverse
+#bind = alt $reverse, $key, exec, hyprswitch gui --mod-key $mod --key $key --close mod-key-release --reverse-key=key=$reverse
+```
+
+
+
+-----------------------------------------------------------------------
+
 
 ## My personal config
 
