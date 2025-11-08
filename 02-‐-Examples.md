@@ -93,24 +93,6 @@ Still a WIP.
     color: @FocusFg;
 	border: var(--border-size) solid @TextDark;
 }
-
-
-/* did not test those yet */
-.launcher {
-    background: pink;
-}
-.launcher-entry {
-    background: greenyellow;
-}
-.launcher-list {
-    background: blue;
-}
-.launcher-item {
-    background: red;
-}
-.launcher-item-selected {
-    background-color: aqua;
-}
 ```
 </details>
 
