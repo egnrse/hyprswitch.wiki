@@ -3,10 +3,14 @@ Welcome to the hyprswitch wiki!
 For some usage information and more parameters see below. You might also want to look at the [Theming](https://github.com/egnrse/hyprswitch/wiki/01-%E2%80%90-Theming) and [Examples](https://github.com/egnrse/hyprswitch/wiki/02-%E2%80%90-Examples) pages.
 
 ## Usage
+> [!NOTE]
+> This is for version 5.0.0+ (with the Lua API).
 
-To use the GUI, you need to start the daemon first with eg. `hyprswitch init`. It is recommended to start the daemon through hyprland by putting the following into your [hyprland config](https://wiki.hypr.land/Configuring/).  
-```ini
-exec-once = hyprswitch init &
+To use the GUI, you need to start the daemon first with eg. `hyprswitch init`. It is recommended to start the daemon through hyprland using [autostart](https://wiki.hypr.land/Configuring/Basics/Autostart/), by putting the following into your [hyprland config](https://wiki.hypr.land/Configuring/).  
+```lua
+hl.on("hyprland.start", function ()
+	hl.exec_cmd("hyprswitch init --show-title")
+end)
 ```  
 
 
