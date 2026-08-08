@@ -1,6 +1,23 @@
-The following code blocks belong into your [hyprland config](https://wiki.hypr.land/Configuring/). Modify the $... variables to use the keys you prefer.
+The following code blocks belong into your [hyprland config](https://wiki.hypr.land/Configuring/). Modify the variables to use the keys you prefer.
 
 ## GUI
+
+**Simple**: Press `SUPER` + `TAB` to open the GUI, use mouse to click on window or press `1` / `2` / ... to switch to index.
+
+```lua
+hl.on("hyprland.start", function ()
+	hl.exec_cmd("hyprswitch init --show-title --size-factor 5.5 --workspaces-per-row 5")
+end)
+
+local key = "TAB"
+local mod = "SUPER"
+hl.bind(mod .. " + " .. key, hl.dsp.exec_cmd("hyprswitch gui --mod-key " .. mod .. " --key " .. key))
+```
+
+
+
+<details>
+<summary>pre 5.0.0 examples</summary>
 
 **Simple**: Press `super` + `$key(tab)` to open the GUI, use mouse to click on window or press `1` / `2` / ... to switch to index.
 
@@ -53,6 +70,8 @@ bind = $mod $reverse, $key, exec, hyprswitch gui --mod-key $mod --key $key --clo
 #bind = $mod, $key, exec, hyprswitch gui --mod-key $mod --key $key --close mod-key-release --reverse-key=key=$reverse
 #bind = alt $reverse, $key, exec, hyprswitch gui --mod-key $mod --key $key --close mod-key-release --reverse-key=key=$reverse
 ```
+
+</details>
 
 ## CSS
 ### Example custom CSS for a 4K screen
@@ -290,12 +309,23 @@ See [egnrse/configs](https://github.com/egnrse/configs) for the up to date versi
 </details>
 
 I use it with the options:
-```ini
-# GUI window switcher
-exec-once = hyprswitch init --show-title --size-factor 6 --workspaces-per-row 3 --custom-css
-$windowSwitchRun = hyprswitch gui --mod-key $mainMod --key $key --max-switch-offset 0 --include-special-workspaces --switch-type workspace
+```lua
+-- hyprland/vars.lua  
+local vars = {}
+vars.mainMod = "SUPER"
+vars.logPath = os.getenv("HOME") .. "/.config" -- path for log files
 
-$mainMod = super
-$key = tab
-bind = $mainMod, $key, exec, $windowSwitchRun
+vars.windowSwitchInit = "hyprswitch init --show-title --size-factor 6 --workspaces-per-row 3 --custom-css " .. os.getenv("HOME") .. "/.config/hyprswitch/style.css >> " .. vars.logPath .. "/hyprswitch/hyprswitch.log 2>&1"
+vars.windowSwitchRun = "hyprswitch gui --mod-key " .. vars.mainMod .. " --key TAB --max-switch-offset 0 --include-special-workspaces --switch-type workspace"
+return vars
+```
+```lua
+-- hyprland.lua
+local vars = require("hyprland.vars")
+local mainMod = vars.mainMod
+hl.bind(mainMod .. " + Tab", hl.dsp.exec_cmd(vars.windowSwitchRun))
+
+hl.on("hyprland.start", function ()
+	hl.exec_cmd(vars.windowSwitchInit)
+end)
 ```
