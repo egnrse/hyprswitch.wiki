@@ -1,4 +1,4 @@
-# Migration to 5.0.0
+# 5.0.0
 
 Hyprland has switched from hyprlang to lua, this also changes the API hyprswitch uses.
 
@@ -40,7 +40,7 @@ eg. `super_l` -> `SUPER_L`
 
 
 
-# Migration from 2.x.x to 3.0.0
+# from 2.x.x to 3.0.0
 
 ### 1. The complex Config has been removed in favor of a simpler config.
 
