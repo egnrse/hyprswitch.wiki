@@ -1,6 +1,6 @@
 Welcome to the hyprswitch wiki!
 
-For some usage information and more parameters see below. You might also want to look at the [Theming](https://github.com/egnrse/hyprswitch/wiki/01-%E2%80%90-Theming) and [Examples](https://github.com/egnrse/hyprswitch/wiki/02-%E2%80%90-Examples) pages.
+For some usage information and more parameters see below. You might also want to look at the [Theming](../Theming) and [Examples](../Examples) pages.
 
 ## Usage
 > [!NOTE]
@@ -38,9 +38,9 @@ Subsequent calls to hyprswitch (with the  `gui`/`dispatch`/`close` subcommands) 
 - `gui` opens the GUI
     - `--mod-key <MODIFIER>` [required] the modifier key used to open the GUI  
 	Options: super/super_l/super_r, alt/alt_l/alt_r, ctrl/ctrl_l/ctrl_r  
-	(You might want to use a variable, see [Examples](#examples))
+	(You might want to use a variable, see [Examples](../Examples))
     - `--key <KEY>` [required] the key to used to open the GUI (eg. tab)  
-	(You might want to use a variable, see [Examples](#examples))
+	(You might want to use a variable, see [Examples](../Examples))
     - `--reverse-key <KEYTYPE>=<KEY>` [default=`mod=shift`] the key used for reverse switching  
 	Format: `reverse-key=mod=<MODIFIER>` or `reverse-key=key=<KEY>`  
 	(eg. `--reverse-key=mod=shift`, `--reverse-key=key=grave`)
