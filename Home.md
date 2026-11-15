@@ -6,13 +6,7 @@ For some usage information and more parameters see below. You might also want to
 > [!NOTE]
 > This is for version 5.0.0+ (with the Lua API).
 
-To use the GUI, you need to start the daemon first with eg. `hyprswitch init`. It is recommended to start the daemon through hyprland using [autostart](https://wiki.hypr.land/Configuring/Basics/Autostart/), by putting the following into your [hyprland config](https://wiki.hypr.land/Configuring/).  
-```lua
-hl.on("hyprland.start", function ()
-	hl.exec_cmd("hyprswitch init --show-title")
-end)
-```  
-
+To use the GUI, you need to start the daemon first with eg. `hyprswitch init`. It is recommended to start the daemon through systemd (eg. with `systemctl --user enable --now hyprswitch`) or through hyprland using [autostart](https://wiki.hypr.land/Configuring/Basics/Autostart/).
 
 Subsequent calls to hyprswitch (with the  `gui`/`dispatch`/`close` subcommands) will send the command to the daemon which will execute the command and update the GUI.
 
