@@ -1,3 +1,6 @@
+> [!NOTE]
+> The GUI needs a daemon running in the background. You can either managed it through [systemd](#daemon-systemd-managed) (recommended) or start it using [hyprland](https://wiki.hypr.land/configuring/core/autostart/).
+
 The following code blocks belong into your [hyprland config](https://wiki.hypr.land/Configuring/). Modify the variables to use the keys you prefer.
 
 ## GUI
@@ -5,6 +8,7 @@ The following code blocks belong into your [hyprland config](https://wiki.hypr.l
 **Simple**: Press `SUPER` + `TAB` to open the GUI, use mouse to click on window or press `1` / `2` / ... to switch to index.
 
 ```lua
+-- alternatively use the system service, see 'Daemon' below
 hl.on("hyprland.start", function ()
 	hl.exec_cmd("hyprswitch init --show-title --size-factor 5.5 --workspaces-per-row 5")
 end)
@@ -72,6 +76,33 @@ bind = $mod $reverse, $key, exec, hyprswitch gui --mod-key $mod --key $key --clo
 ```
 
 </details>
+
+
+### Daemon (systemd managed)
+
+hyprswitch supports being managed with systemd. You can use the provided service file [hyprswitch.service](../tree/main/assets/hyprswitch.service) for this. Just put it into `/usr/lib/systemd/user/hyprswitch.service`.
+Afterwards, you can enable and start the service with: `systemctl --user enable --now hyprswitch`.
+
+You can manage the startup arguments of hyprswitch using `/etc/default/hyprswitch` or `~/.config/hyprswitch/args.env`. (The second file takes precedent if it exists.)
+
+Look at the [default arguments file](../tree/main/assets/hyprswitch-args) or below for examples.
+
+<details>
+<summary>example config file</summary>
+
+```sh
+HYPRSWITCH_OPTIONS="-v"
+HYPRSWITCH_ARGS="--show-title --size-factor 5.5 --workspaces-per-row 4"
+```
+
+</details>
+
+`HYPRSWITCH_OPTIONS` takes options that come before the `init` subcommand.  
+`HYPRSWITCH_ARGS` takes options that come after the `init` subcommand.  
+The launched command looks like this: `hyprswitch $HYPRSWITCH_OPTIONS init $HYPRSWITCH_ARGS`
+
+
+
 
 ## CSS
 ### Example custom CSS for a 4K screen
